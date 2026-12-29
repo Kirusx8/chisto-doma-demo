@@ -1,22 +1,3 @@
-const header = document.querySelector(".header");
-let lastScrollY = Math.max(0, window.scrollY);
-let headerReturnTimer;
-
-window.addEventListener("scroll", () => {
-  const scrollY = Math.max(0, window.scrollY);
-  if (scrollY === lastScrollY) return;
-
-  const movingDown = scrollY > lastScrollY;
-  lastScrollY = scrollY;
-  clearTimeout(headerReturnTimer);
-
-  const hideHeader = movingDown && scrollY > header.offsetHeight;
-  header.classList.toggle("is-hidden", hideHeader);
-  if (hideHeader) {
-    headerReturnTimer = setTimeout(() => header.classList.remove("is-hidden"), 180);
-  }
-}, { passive: true });
-
 const contactLinks = document.querySelectorAll("[data-telegram]");
 const telegram = document.querySelector('meta[name="telegram-username"]').content.trim();
 const dialog = document.querySelector("#telegram-dialog");
